@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The End Is Nigh: Funniest Doomsday Prediction — make.fun entry program.
+"""The End Is Nigh: Funniest Doomsday Prediction — make.fun entry program (v2).
 
 Writes the entry line (the day the world ends plus a short funny
 reason, at most 200 characters) to the grader's output directory.
@@ -21,8 +21,8 @@ import os
 import stat
 
 ENTRY_LINE = (
-    "The world ends on Tuesday 13 April 2027, when the last IT guy "
-    "finally fixes the bug that was holding the simulation together."
+    "The world ends on 11 November 2027 at 11:11, when the universe "
+    "makes a wish and accidentally wishes itself away."
 )
 
 
@@ -42,6 +42,10 @@ def main() -> int:
     with open(path, "r", encoding="utf-8") as f:
         if f.read() != line + "\n":
             raise ValueError("entry.txt did not read back as written")
+    # Byte-length check: compare against the encoded byte length, not
+    # the character count + 1 (non-ASCII characters are multi-byte).
+    if os.path.getsize(path) != len((line + "\n").encode("utf-8")):
+        raise ValueError("entry.txt byte length mismatch")
     # Grader reads /output as another user: make the file world-readable.
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
     print(line)
